@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>OCR Web Application</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Extract Text</button>
+        </form>
+
+        {% if image_file %}
+        <div class="result">
+            <h2>Uploaded Image with Highlighted Text:</h2>
+            <img src="{{ image_file }}" alt="Highlighted Image" width="500">
+        </div>
+        {% endif %}
+
+        {% if text %}
+        <div class="result">
+            <h2>Extracted Text:</h2>
+            <pre>{{ text }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
